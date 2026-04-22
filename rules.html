@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EverSec CTF — Rules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:      #ff6ec7;
+      --pink-dim:  #c94a96;
+      --cyan:      #00d4ff;
+      --cyan-dim:  #0099bb;
+      --purple:    #b44fff;
+      --purple-dim:#7a2db8;
+      --bg:        #0b0715;
+      --bg2:       #110d22;
+      --bg3:       #1a1133;
+      --text:      #e8d8f8;
+      --text-dim:  #9980c0;
+      --grid:      rgba(180, 79, 255, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Scanlines overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .logo-line .bar {
+      flex: 1;
+      max-width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink));
+    }
+    .logo-line .bar.right {
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .brand {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 18px rgba(255,110,199,0.45));
+    }
+
+    .subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      letter-spacing: 0.12em;
+      color: var(--pink);
+      text-shadow: 0 0 20px rgba(255,110,199,0.6), 0 0 40px rgba(255,110,199,0.25);
+      margin-top: 28px;
+    }
+
+    .tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-top: 10px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 48px;
+      max-width: 600px;
+    }
+    .divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple-dim), transparent);
+    }
+    .divider .diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--purple);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--purple);
+      flex-shrink: 0;
+    }
+
+    /* ── Intro block ── */
+    .intro {
+      background: linear-gradient(135deg, rgba(180,79,255,0.08), rgba(0,212,255,0.06));
+      border: 1px solid rgba(180,79,255,0.3);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .intro strong {
+      color: var(--cyan);
+    }
+
+    /* ── Rules grid ── */
+    .rules-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .rule-card {
+      background: linear-gradient(135deg, rgba(17,13,34,0.95) 0%, rgba(26,17,51,0.9) 100%);
+      border: 1px solid rgba(255,110,199,0.15);
+      border-left: 3px solid var(--pink);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 16px;
+      align-items: start;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rule-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,110,199,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .rule-card:hover {
+      border-color: rgba(255,110,199,0.5);
+      box-shadow: 0 0 24px rgba(255,110,199,0.1), inset 0 0 24px rgba(255,110,199,0.03);
+      transform: translateX(4px);
+    }
+
+    /* Alternating accent colors */
+    .rule-card:nth-child(3n+2) { border-left-color: var(--cyan); }
+    .rule-card:nth-child(3n+2)::before { background: linear-gradient(135deg, rgba(0,212,255,0.03) 0%, transparent 60%); }
+    .rule-card:nth-child(3n+2):hover { border-color: rgba(0,212,255,0.5); box-shadow: 0 0 24px rgba(0,212,255,0.1), inset 0 0 24px rgba(0,212,255,0.03); }
+
+    .rule-card:nth-child(3n+3) { border-left-color: var(--purple); }
+    .rule-card:nth-child(3n+3)::before { background: linear-gradient(135deg, rgba(180,79,255,0.03) 0%, transparent 60%); }
+    .rule-card:nth-child(3n+3):hover { border-color: rgba(180,79,255,0.5); box-shadow: 0 0 24px rgba(180,79,255,0.1), inset 0 0 24px rgba(180,79,255,0.03); }
+
+    .rule-number {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--pink);
+      opacity: 0.4;
+      line-height: 1;
+      padding-top: 2px;
+      user-select: none;
+    }
+    .rule-card:nth-child(3n+2) .rule-number { color: var(--cyan); }
+    .rule-card:nth-child(3n+3) .rule-number { color: var(--purple); }
+
+    .rule-body {}
+
+    .rule-title {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .rule-card:nth-child(3n+2) .rule-title { color: var(--cyan); }
+    .rule-card:nth-child(3n+3) .rule-title { color: var(--purple); }
+
+    .rule-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ── Special card: AI ── */
+    .rule-card.rule-ai {
+      border-left-color: var(--pink);
+      border-top: 1px solid rgba(255,110,199,0.25);
+    }
+
+    /* ── Special card: Have Fun ── */
+    .rule-card.rule-fun {
+      border-left-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(0,212,255,0.06) 0%, rgba(17,13,34,0.95) 100%);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      border-top: 1px solid rgba(180,79,255,0.2);
+      padding-top: 32px;
+    }
+
+    .footer-brand {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      opacity: 0.6;
+    }
+    .footer-brand span {
+      color: var(--pink);
+      opacity: 1;
+    }
+
+    .footer-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      opacity: 0.4;
+      margin-top: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Glowing top bar ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--purple), var(--pink));
+      background-size: 200% 100%;
+      animation: slide 4s linear infinite;
+      z-index: 100;
+    }
+    @keyframes slide {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .rule-card {
+        grid-template-columns: 36px 1fr;
+        gap: 0 12px;
+        padding: 16px 18px;
+      }
+      .rule-number { font-size: 1.1rem; }
+      .rule-title  { font-size: 0.75rem; }
+      .rule-text   { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="page">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-line">
+      <div class="bar"></div>
+      <div class="brand">EVERSEC</div>
+      <div class="bar right"></div>
+    </div>
+    <div class="subtitle">Cackalacky Con 2026 &mdash; Capture The Flag</div>
+    <h1>COMPETITION RULES</h1>
+    <div class="tagline">// READ BEFORE YOU HACK //</div>
+  </header>
+
+  <div class="divider"><span></span><div class="diamond"></div><span></span></div>
+
+  <!-- Intro -->
+  <div class="intro">
+    Welcome to the <strong>EverSec CTF</strong>. These rules exist to keep the competition fair, the infrastructure stable, and the experience positive for everyone. Participation implies acceptance of all rules below. When in doubt, ask an organizer.
+  </div>
+
+  <!-- Rules -->
+  <div class="rules-grid">
+
+    <div class="rule-card">
+      <div class="rule-number">01</div>
+      <div class="rule-body">
+        <div class="rule-title">Respect the Scope</div>
+        <div class="rule-text">Only target systems, challenges, and infrastructure explicitly provided as part of the CTF. Do not attack conference networks, attendee devices, or external services.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">02</div>
+      <div class="rule-body">
+        <div class="rule-title">No Denial of Service (DoS)</div>
+        <div class="rule-text">Intentionally disrupting services, flooding infrastructure, or degrading availability for other participants is prohibited.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">03</div>
+      <div class="rule-body">
+        <div class="rule-title">No Attacking the Platform</div>
+        <div class="rule-text">Do not exploit vulnerabilities in the scoreboard, registration system, or hosting platform unless explicitly stated as part of a challenge.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">04</div>
+      <div class="rule-body">
+        <div class="rule-title">Play Fair</div>
+        <div class="rule-text">Collaboration is allowed unless otherwise specified, but sharing flags, solutions, or direct answers with other teams is not permitted.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">05</div>
+      <div class="rule-body">
+        <div class="rule-title">No Brute-Force Abuse</div>
+        <div class="rule-text">Automated guessing or brute-force attacks that negatively impact infrastructure or bypass challenge intent are not allowed unless clearly required by the challenge.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">06</div>
+      <div class="rule-body">
+        <div class="rule-title">Follow Challenge Intent</div>
+        <div class="rule-text">Solve challenges as designed. If you discover an unintended solution ("unintended solve"), feel free to use it — but please report it to organizers afterward.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">07</div>
+      <div class="rule-body">
+        <div class="rule-title">Flag Submission</div>
+        <div class="rule-text">Flags must be submitted through the official scoreboard. Any attempt to manipulate scoring is grounds for immediate disqualification.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">08</div>
+      <div class="rule-body">
+        <div class="rule-title">No Physical Tampering</div>
+        <div class="rule-text">Do not interfere with conference equipment, hardware challenges, or venue infrastructure outside of intended interaction.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">09</div>
+      <div class="rule-body">
+        <div class="rule-title">Respect Other Participants</div>
+        <div class="rule-text">Harassment, intimidation, or disruptive behavior toward others will not be tolerated. Treat everyone with respect.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">10</div>
+      <div class="rule-body">
+        <div class="rule-title">Stay Within Legal Boundaries</div>
+        <div class="rule-text">Any activity that could violate local, state, or federal law is strictly prohibited. This is a simulation — keep it that way.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">11</div>
+      <div class="rule-body">
+        <div class="rule-title">Report Issues</div>
+        <div class="rule-text">If you find bugs, vulnerabilities, or infrastructure problems that are clearly unintentional, report them to organizers promptly rather than exploiting them.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-number">12</div>
+      <div class="rule-body">
+        <div class="rule-title">Organizer Decisions Are Final</div>
+        <div class="rule-text">In the event of disputes, rule clarifications, or edge cases, the organizers' decisions are final. No appeals after the fact.</div>
+      </div>
+    </div>
+
+    <div class="rule-card rule-ai">
+      <div class="rule-number">13</div>
+      <div class="rule-body">
+        <div class="rule-title">AI Usage</div>
+        <div class="rule-text">You're welcome to use AI tooling to assist you, but do not utilize AI autonomously to solve challenges for you. If an organizer asks, you should be able to explain how you solved something. The goal is education and competition — not "watch my AI agent go." Overuse of AI could lead to disqualification from a top-3 winning position.</div>
+      </div>
+    </div>
+
+    <div class="rule-card rule-fun">
+      <div class="rule-number">14</div>
+      <div class="rule-body">
+        <div class="rule-title">Have Fun</div>
+        <div class="rule-text">This is a learning and community event. Challenge yourself, help each other grow, and keep it positive. The best CTF memories come from the people, not the points.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">
+      <span>EVERSEC</span> CTF &mdash; CACKALACKY CON 2026
+    </div>
+    <div class="footer-note">// hack the planet, not the participants //</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
