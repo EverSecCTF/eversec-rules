@@ -296,6 +296,26 @@
       letter-spacing: 0.1em;
     }
 
+    .footer-faq {
+      margin-top: 16px;
+    }
+    .footer-faq a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      text-decoration: none;
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 4px;
+      padding: 6px 14px;
+      transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .footer-faq a:hover {
+      color: var(--pink);
+      border-color: rgba(255,110,199,0.5);
+      box-shadow: 0 0 12px rgba(255,110,199,0.15);
+    }
+
     /* ── Glowing top bar ── */
     .topbar {
       position: fixed;
@@ -472,6 +492,7 @@
       <span>EVERSEC</span> CTF &mdash; CACKALACKY CON 2026
     </div>
     <div class="footer-note">// hack the planet, not the participants //</div>
+    <div class="footer-faq"><a href="faq.html">FAQ &rarr;</a></div>
   </footer>
 
 </div>
