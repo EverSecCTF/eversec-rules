@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EverSec CTF — FAQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:      #ff6ec7;
+      --pink-dim:  #c94a96;
+      --cyan:      #00d4ff;
+      --cyan-dim:  #0099bb;
+      --purple:    #b44fff;
+      --purple-dim:#7a2db8;
+      --bg:        #0b0715;
+      --bg2:       #110d22;
+      --bg3:       #1a1133;
+      --text:      #e8d8f8;
+      --text-dim:  #9980c0;
+      --grid:      rgba(180, 79, 255, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Scanlines overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .logo-line .bar {
+      flex: 1;
+      max-width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink));
+    }
+    .logo-line .bar.right {
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .brand {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 18px rgba(255,110,199,0.45));
+    }
+
+    .subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      letter-spacing: 0.12em;
+      color: var(--pink);
+      text-shadow: 0 0 20px rgba(255,110,199,0.6), 0 0 40px rgba(255,110,199,0.25);
+      margin-top: 28px;
+    }
+
+    .tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-top: 10px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 48px;
+      max-width: 600px;
+    }
+    .divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple-dim), transparent);
+    }
+    .divider .diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--purple);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--purple);
+      flex-shrink: 0;
+    }
+
+    /* ── Intro block ── */
+    .intro {
+      background: linear-gradient(135deg, rgba(180,79,255,0.08), rgba(0,212,255,0.06));
+      border: 1px solid rgba(180,79,255,0.3);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .intro strong {
+      color: var(--cyan);
+    }
+
+    /* ── FAQ grid ── */
+    .faq-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-card {
+      background: linear-gradient(135deg, rgba(17,13,34,0.95) 0%, rgba(26,17,51,0.9) 100%);
+      border: 1px solid rgba(255,110,199,0.15);
+      border-left: 3px solid var(--pink);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 16px;
+      align-items: start;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .faq-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,110,199,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .faq-card:hover {
+      border-color: rgba(255,110,199,0.5);
+      box-shadow: 0 0 24px rgba(255,110,199,0.1), inset 0 0 24px rgba(255,110,199,0.03);
+      transform: translateX(4px);
+    }
+
+    /* Alternating accent colors */
+    .faq-card:nth-child(3n+2) { border-left-color: var(--cyan); }
+    .faq-card:nth-child(3n+2)::before { background: linear-gradient(135deg, rgba(0,212,255,0.03) 0%, transparent 60%); }
+    .faq-card:nth-child(3n+2):hover { border-color: rgba(0,212,255,0.5); box-shadow: 0 0 24px rgba(0,212,255,0.1), inset 0 0 24px rgba(0,212,255,0.03); }
+
+    .faq-card:nth-child(3n+3) { border-left-color: var(--purple); }
+    .faq-card:nth-child(3n+3)::before { background: linear-gradient(135deg, rgba(180,79,255,0.03) 0%, transparent 60%); }
+    .faq-card:nth-child(3n+3):hover { border-color: rgba(180,79,255,0.5); box-shadow: 0 0 24px rgba(180,79,255,0.1), inset 0 0 24px rgba(180,79,255,0.03); }
+
+    .faq-number {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--pink);
+      opacity: 0.4;
+      line-height: 1;
+      padding-top: 2px;
+      user-select: none;
+    }
+    .faq-card:nth-child(3n+2) .faq-number { color: var(--cyan); }
+    .faq-card:nth-child(3n+3) .faq-number { color: var(--purple); }
+
+    .faq-body {}
+
+    .faq-question {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .faq-card:nth-child(3n+2) .faq-question { color: var(--cyan); }
+    .faq-card:nth-child(3n+3) .faq-question { color: var(--purple); }
+
+    .faq-answer {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .faq-answer a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,212,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .faq-answer a:hover {
+      color: var(--pink);
+      border-bottom-color: rgba(255,110,199,0.5);
+    }
+
+    /* ── Nav link ── */
+    .nav-link {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      text-decoration: none;
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 4px;
+      padding: 6px 14px;
+      margin-bottom: 48px;
+      transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--pink);
+      border-color: rgba(255,110,199,0.5);
+      box-shadow: 0 0 12px rgba(255,110,199,0.15);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      border-top: 1px solid rgba(180,79,255,0.2);
+      padding-top: 32px;
+    }
+
+    .footer-brand {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      opacity: 0.6;
+    }
+    .footer-brand span {
+      color: var(--pink);
+      opacity: 1;
+    }
+
+    .footer-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      opacity: 0.4;
+      margin-top: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Glowing top bar ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--purple), var(--pink));
+      background-size: 200% 100%;
+      animation: slide 4s linear infinite;
+      z-index: 100;
+    }
+    @keyframes slide {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .faq-card {
+        grid-template-columns: 36px 1fr;
+        gap: 0 12px;
+        padding: 16px 18px;
+      }
+      .faq-number   { font-size: 1.1rem; }
+      .faq-question { font-size: 0.75rem; }
+      .faq-answer   { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="page">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-line">
+      <div class="bar"></div>
+      <div class="brand">EVERSEC</div>
+      <div class="bar right"></div>
+    </div>
+    <div class="subtitle">Cackalacky Con 2026 &mdash; Capture The Flag</div>
+    <h1>FAQ</h1>
+    <div class="tagline">// QUESTIONS? WE'VE GOT ANSWERS //</div>
+  </header>
+
+  <div class="divider"><span></span><div class="diamond"></div><span></span></div>
+
+  <div style="text-align:center; margin-bottom: 40px;">
+    <a href="index.html" class="nav-link">&larr; BACK TO RULES</a>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro">
+    Got questions about the <strong>EverSec CTF</strong>? You're probably not the first. Here are answers to the most common ones. If something's still unclear, just ask an organizer.
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-grid">
+
+    <div class="faq-card">
+      <div class="faq-number">01</div>
+      <div class="faq-body">
+        <div class="faq-question">How do I join the CTF?</div>
+        <div class="faq-answer">Register on the scoreboard, join or create a team, and you're good to go. Once the event starts, challenges will unlock.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">02</div>
+      <div class="faq-body">
+        <div class="faq-question">Do I need a team?</div>
+        <div class="faq-answer">Nope. You can play solo or with a team. If you don't have one, feel free to form one with people at the event. Collaboration is the best way to learn.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">03</div>
+      <div class="faq-body">
+        <div class="faq-question">What do flags look like?</div>
+        <div class="faq-answer">Flags are in 1337speak, not the usual <code style="font-family:'Share Tech Mono',monospace; color:var(--cyan); font-size:0.9em;">flag{...}</code> format. Example: instead of <code style="font-family:'Share Tech Mono',monospace; color:var(--cyan); font-size:0.9em;">flag{hotdog}</code>, you'll submit something like <code style="font-family:'Share Tech Mono',monospace; color:var(--pink); font-size:0.9em;">h0td0g</code>.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">04</div>
+      <div class="faq-body">
+        <div class="faq-question">How do I submit flags?</div>
+        <div class="faq-answer">Enter them directly into the scoreboard for the corresponding challenge. If it's right, you'll get points instantly.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">05</div>
+      <div class="faq-body">
+        <div class="faq-question">Are hints available?</div>
+        <div class="faq-answer">Feel free to ask an organizer. We'll do our best to help you without spoiling the challenge. We'll be more forthcoming with hints regarding the n00bs table challenges.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">06</div>
+      <div class="faq-body">
+        <div class="faq-question">Can I collaborate with other teams?</div>
+        <div class="faq-answer">No sharing flags or full solutions between teams. General discussion and <s>suffering</s> learning together is encouraged. Please see the <a href="index.html">rules</a>.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">07</div>
+      <div class="faq-body">
+        <div class="faq-question">What tools am I allowed to use?</div>
+        <div class="faq-answer">Anything goes&mdash;as long as it stays within the <a href="index.html">rules</a> and doesn't disrupt the competition or infrastructure. See the rules for a note about AI tooling.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">08</div>
+      <div class="faq-body">
+        <div class="faq-question">What if I find a bug in a challenge?</div>
+        <div class="faq-answer">Nice. Don't exploit it to mess with other teams&mdash;report it to the organizers. You might get credit (and good karma).</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">09</div>
+      <div class="faq-body">
+        <div class="faq-question">What if the infrastructure goes down or something seems broken?</div>
+        <div class="faq-answer">Let the organizers know ASAP. We'll fix it as quickly as possible. Check the health dashboard before asking!</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">10</div>
+      <div class="faq-body">
+        <div class="faq-question">Are there prizes?</div>
+        <div class="faq-answer">Yes (probably). Details will be announced during the event.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">11</div>
+      <div class="faq-body">
+        <div class="faq-question">Is this beginner-friendly?</div>
+        <div class="faq-answer">Yes. There should be a mix of difficulty levels, so whether you're new or experienced, you'll find something to work on.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">12</div>
+      <div class="faq-body">
+        <div class="faq-question">What happens if someone breaks the rules?</div>
+        <div class="faq-answer">Penalties range from point deductions to disqualification, depending on severity. Don't be a jerk. Full details in the <a href="index.html">rules</a>.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">13</div>
+      <div class="faq-body">
+        <div class="faq-question">When does the CTF end?</div>
+        <div class="faq-answer">Check the scoreboard for the official end time. Once it's over, submissions close and winners are finalized. If we're at a multi-day conference (like CackalackyCon), we leave the challenges up overnight but won't guarantee their stability until we've had our coffee in the morning.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-number">14</div>
+      <div class="faq-body">
+        <div class="faq-question">Will solutions be released?</div>
+        <div class="faq-answer">Usually yes, after the event. Great chance to learn what you missed (or flex what you solved). Feel free to post a writeup if you feel inclined!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">
+      <span>EVERSEC</span> CTF &mdash; CACKALACKY CON 2026
+    </div>
+    <div class="footer-note">// hack the planet, not the participants //</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
